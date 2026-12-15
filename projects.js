@@ -60,6 +60,8 @@ window.PROJECTS = {
     title: "Logos",
     when: "Spring 2025 · agentic memory infrastructure",
     summary: "Agents forget indiscriminately. I built a five-layer memory architecture (graphical models, first-order logic, constraint satisfaction, temporal belief modeling, and MDP-based forgetting) and registered it as a REST API on the Join39 (a39) Agent Store.",
+    link: "https://docs.google.com/document/d/1yHRrhXcmu9naFUYWhke0kFiRmIHzW_BT/edit?usp=sharing",
+    linkLabel: "Read the project",
     tags: ["agents", "memory"],
   },
   "drawings": {
