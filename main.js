@@ -78,6 +78,7 @@
   right.innerHTML = QUESTIONS.map((q, qi) => `
     <div class="wgroup" data-qi="${qi}">
       <p class="wgroup-q"><span>${pad(qi + 1)}</span> ${esc(q.question)}</p>
+      ${q.overview ? `<div class="wgroup-overview"><p>${esc(q.overview)}</p></div>` : ""}
       ${q.projects.map((id, pi) => {
         const p = PROJECTS[id];
         const summary = p.summary
@@ -142,6 +143,8 @@
     root.classList.toggle("in-work", inWork);
     qList.querySelectorAll(".wq").forEach((el) => el.classList.toggle("is-active", inWork && +el.dataset.qi === s.qi));
     right.querySelectorAll(".wgroup").forEach((el) => el.classList.toggle("is-active", inWork && +el.dataset.qi === s.qi));
+    // a question's overview shows on its first project, then folds away
+    right.querySelectorAll(".wgroup").forEach((el) => el.classList.toggle("at-start", inWork && s.pi === 0 && +el.dataset.qi === s.qi));
     right.querySelectorAll(".wcard").forEach((el) => el.classList.toggle("is-open", +el.dataset.step === i));
     markNav();
   };
