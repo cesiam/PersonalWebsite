@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cesia Massott</title>
+  <meta name="description" content="Cesia Massott — AI agents, memory architectures, retrieval, pedagogy, and research.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- film grain over everything -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- custom cursor (hidden on touch devices) -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor-ring"><span class="cursor-label"></span></div>
+    <div class="cursor-dot"></div>
+  </div>
+
+  <nav class="nav" aria-label="Main">
+    <a href="#top" data-nav="home">Home</a>
+    <a href="#projects" data-nav="projects">Projects</a>
+    <a href="#readings" data-nav="readings">Recent Readings</a>
+    <a href="#media" data-nav="media">Recent Media Picks</a>
+    <a href="#puzzles" data-nav="puzzles">Problems / Puzzles</a>
+  </nav>
+
+  <!-- rings and ribbon: fixed behind the home and question pages -->
+  <svg class="art" viewBox="0 0 1000 900" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+    <defs>
+      <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="40"/>
+      </filter>
+      <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur stdDeviation="2.2"/>
+      </filter>
+      <filter id="paper">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.35" result="mask"/>
+        <feComposite in="SourceGraphic" in2="mask" operator="in"/>
+      </filter>
+    </defs>
+
+    <g class="rings">
+      <!-- halo -->
+      <g filter="url(#glow)" opacity="0.7" id="ringset-glow"></g>
+      <!-- outer rings fade and blur a little -->
+      <g filter="url(#soft)" id="ringset-outer"></g>
+      <g filter="url(#paper)" id="ringset"></g>
+    </g>
+
+    <g class="ribbon">
+      <path d="M 360 -60 C 390 130, 480 230, 610 300 S 790 420, 830 590 S 900 860, 1080 960"
+            fill="none" stroke="#E99AD0" stroke-width="88"/>
+      <path d="M 360 -60 C 390 130, 480 230, 610 300 S 790 420, 830 590 S 900 860, 1080 960"
+            fill="none" stroke="#2149B4" stroke-width="78"/>
+    </g>
+  </svg>
+
+  <!-- HOME: scrolling changes this one screen from the bio to the questions -->
+  <div class="scroller" data-view-part="home">
+    <header class="stage" id="top">
+      <div class="panels">
+        <div class="panel panel-bio intro">
+          <h1 class="title">Hi, I’m Cesia.</h1>
+
+          <div class="bio">
+            <p>I’m a curious, interdisciplinary lifelong learner who loves mixing ideas across domains. I like the research side as much as the engineering. I want to know why something works, so I read the literature, reproduce the result, then run the experiment that could tell me I’m wrong.</p>
+            <p>Most of what I build involves AI agents. Lately I’ve been asking whether what an agent says it believes matches what it does, and whether that changes when agents work together. I borrow from how people learn, and I try to think about AI without giving it human qualities it doesn’t have.</p>
+            <p>I’m moved by music, the simplicity of a math proof, and the stir of the Holy Spirit. I treasure the stillness of silence with people I love. I also love people watching and wondering how a group becomes more than the sum of its members, and whether the same is true of AI agents working together.</p>
+          </div>
+        </div>
+
+        <!-- projects, one step per scroll: question on the left, its projects on the right -->
+        <div class="panel panel-work">
+          <div class="work-left">
+            <p class="work-label">Projects</p>
+            <ol class="work-questions" data-work-questions></ol>
+          </div>
+          <div class="work-right" data-work-right></div>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <svg viewBox="0 0 24 32" width="14" height="19"><path d="M12 2 V29 M4 21 L12 29.5 L20 21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- ================= READINGS ================= -->
+    <section class="section" id="readings">
+      <h2 class="scatter">Recent Readings</h2>
+      <ul class="readings">
+        <li class="reading reveal">
+          <a class="reading-title" href="https://www.astralcodexten.com/p/your-book-review-orality-and-literacy" target="_blank" rel="noopener">Your Book Review: Orality and Literacy</a>
+          <span class="by">Astral Codex Ten</span>
+          <p class="note">Enjoyed the propositions made by the author. The need for greater expression in writing was pretty interesting. I liked how the author proposes a new punctuation for AI-generated text, and the comparisons of oral culture to our own culture, which values memes and uses fewer words. Made me wonder: how might we have LLMs think like someone who is illiterate? Would that be possible?</p>
+        </li>
+        <li class="reading reveal">
+          <a class="reading-title" href="https://aeon.co/essays/why-the-dilettante-is-the-anti-hero-of-our-over-optimised-age" target="_blank" rel="noopener">Why the dilettante is the anti-hero of our over-optimised age</a>
+          <span class="by">Aeon</span>
+          <p class="note">Romanticizes what the author defines as dilettantism, which seems to be a perpetual pursuit of hobbies without specializing in them, and argues it is an acceptable way of living. I would consider myself a dilettante, but his definition is not what being a dilettante connotes in most contexts. The article seems to suggest that being a dilettante is different from being a specialist, but it doesn’t make a case for how being a dilettante can offer stability and a reasonable, livable life, if it is a good way of living. Liked reading it though.</p>
+        </li>
+      </ul>
+
+      <h3 class="subhead reveal">Books I love</h3>
+      <ul class="shelf">
+        <li class="reveal"><span class="title-sm">Flowers for Algernon</span><span class="by">Daniel Keyes</span></li>
+        <li class="reveal"><span class="title-sm">Frankenstein</span><span class="by">Mary Shelley</span></li>
+        <li class="reveal"><span class="title-sm">East of Eden</span><span class="by">John Steinbeck</span></li>
+      </ul>
+    </section>
+
+    <!-- ================= MEDIA ================= -->
+    <section class="section" id="media">
+      <h2 class="scatter">Recent Media Picks</h2>
+
+      <figure class="pick pick-wide reveal">
+        <span class="kind">Watching now · Series</span>
+        <h3>Avatar: Seven Havens</h3>
+        <figcaption>
+          <p>Questions I’m left with:</p>
+          <ul class="qs">
+            <li>When will Book 2 come out?</li>
+            <li>Why is there a jump in the Avatar cycle between Nisha and Pavi and Kuzon?</li>
+            <li>Is Karteik really from the Red Lotus?</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <h3 class="subhead reveal">Media I love</h3>
+      <div class="media">
+        <figure class="pick reveal">
+          <span class="kind">Songs</span>
+          <p class="list-label">Intense</p>
+          <ul class="list"><li>Happy</li><li>Fear</li><li>Beautiful Things</li></ul>
+          <p class="list-label">Soft</p>
+          <ul class="list"><li>Always</li><li>I’ll Care</li><li>Te lo prometo</li><li>All I Want</li></ul>
+        </figure>
+        <figure class="pick reveal">
+          <span class="kind">Movies</span>
+          <ul class="list"><li>Meet the Robinsons</li><li>Legend of Aang</li><li>Detachment</li><li>Good Will Hunting</li></ul>
+        </figure>
+        <figure class="pick reveal">
+          <span class="kind">Series</span>
+          <ul class="list"><li>Silo</li><li>Mr. Robot</li><li>Pluribus</li></ul>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= PUZZLES ================= -->
+    <section class="section" id="puzzles">
+      <h2 class="scatter">Problems / Puzzles</h2>
+      <p class="puzzles-intro reveal">Problems I enjoyed solving recently.</p>
+      <ol class="puzzles">
+        <li class="reveal">
+          <p class="statement">Count the number of bitonic permutations of the numbers 1, 2, …, 9. A permutation is considered bitonic if it first increases to a peak and then decreases. For example, 1, 3, 5, 7, 9, 8, 6, 4, 2 is a bitonic permutation. Also, 1, 2, 3, 4, 5, 6, 7, 8, 9 and 9, 8, 7, 6, 5, 4, 3, 2, 1 are both considered bitonic permutations.</p>
+          <p class="source">IMC Quant Interview Question #174: Count Bitonic Permutations</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Cesia Massott</span>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="projects.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

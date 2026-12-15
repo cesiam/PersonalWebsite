@@ -1,0 +1,107 @@
+/* =====================================================================
+   PROJECTS, ORGANIZED BY QUESTION
+   ---------------------------------------------------------------------
+   To add a question: copy one block in QUESTIONS, give it a new slug
+   (used in the URL: index.html#q/<slug>), write the question, and list
+   project ids from PROJECTS below.
+
+   To hide a question without deleting it: set  hidden: true.
+   To add a project: add an entry to PROJECTS, then put its id in a
+   question's  projects  list. A project can sit under several questions.
+   ===================================================================== */
+
+window.QUESTIONS = [
+  {
+    slug: "does-understanding-fade",
+    question: "Does understanding fade?",
+    projects: ["discussion-prep", "logos", "smart-reader"],
+  },
+  {
+    slug: "what-kids-draw",
+    question: "Do kids know what other kids draw? Does a model?",
+    projects: ["drawings"],
+    hidden: true, // not shown on the site yet
+  },
+  {
+    slug: "says-vs-does",
+    question: "What does a system say vs. what does it do?",
+    projects: ["jailbreak-defense"],
+  },
+  {
+    slug: "technology-and-thinking",
+    question: "How does a technology reshape the way we think?",
+    projects: ["building-bridges", "agora"],
+  },
+];
+
+/* Each project:
+   title    shown as the heading
+   when     short date / context line (optional)
+   summary  one paragraph; leave "" to show "Write-up coming soon."
+   tags     short labels (optional)
+   open     the open question the project leaves you with (optional)
+   link     URL for a demo, repo or paper (optional)               */
+window.PROJECTS = {
+  "discussion-prep": {
+    title: "Discussion Prep",
+    when: "MIT 11.268 & 11.200",
+    summary: "A Socratic coach that helps students prepare for class discussion by building arguments from the assigned readings. It identifies the structure of a student's argument and responds with counterarguments grounded in the texts, and a knowledge graph shows how the readings depend on one another.",
+    tags: ["argumentation", "knowledge graphs"],
+  },
+  "logos": {
+    title: "Logos",
+    when: "Spring 2025 · agentic memory infrastructure",
+    summary: "Agents forget indiscriminately. I built a five-layer memory architecture (graphical models, first-order logic, constraint satisfaction, temporal belief modeling, and MDP-based forgetting) and registered it as a REST API on the Join39 (a39) Agent Store.",
+    tags: ["agents", "memory"],
+  },
+  "drawings": {
+    title: "Drawings project",
+    when: "",
+    summary: "Placeholder page for the drawings project.",
+    tags: [],
+  },
+  "jailbreak-defense": {
+    title: "In-context jailbreak defense",
+    when: "Fall 2025 · NLP final project",
+    summary: "Keyword defenses break under stylistic rephrasing. I reproduced the Safety Chain-of-Thought defense (Yang et al. 2025) on a Mistral-7B backbone using 4-bit LoRA and a GPT-4o teacher, cutting attack success on 84 held-out harmful prompts from 98.8% to 0.0% at a 0.997 benign answer rate.",
+    tags: ["safety", "fine-tuning"],
+  },
+  "smart-reader": {
+    title: "Smart Reader",
+    when: "",
+    summary: "A reading platform for readers with disabilities, for whom losing their place on the page can cost more effort than the reading itself. It shows text one word at a time in a fixed position, then helps readers keep what they read with key-point extraction, spaced-repetition flashcards, and hybrid semantic and lexical search over their own library.",
+    open: "The text arrives as a stream the reader can't steer, and the flashcards decide when to remember. Does understanding built this way last, or fade once the tool is gone?",
+    tags: ["accessibility", "retrieval"],
+  },
+  "building-bridges": {
+    title: "Building Bridges",
+    when: "",
+    summary: "Teachers practice hard conferences with parents about absences, bullying, accommodations, or cheating. An AI plays the parent, tension shifts with the conversation, and documents like attendance records and referrals surface mid-conference, as they do in real life.",
+    open: "Teachers walk in having already heard some version of the parent's reaction. Does that practice carry over to real parents, or teach them to expect the parent the AI was designed to be?",
+    tags: ["simulation", "teacher training"],
+  },
+  "agora": {
+    title: "Agora",
+    when: "Jan – Jun 2026 · co-founder & technical lead",
+    summary: "Oral assessment is hard to run at scale. As sole engineer, I built a multi-agent prototype for K-12 and higher education with five phases (Introduction, Recognition, Retrieval, Interpretation, Evaluation), each a distinct agent with scoped objectives and explicit context passing, plus a rubric engine that turns prose rubrics into criteria agents can check. Top award in the AI for Impact (MAS.664) startup competition.",
+    tags: ["agents", "assessment"],
+  },
+
+  /* Earlier project cards from the site. Not linked to a question yet,
+     so they don't appear anywhere; kept here so nothing is lost. */
+  "forgetting-memory": {
+    title: "Forgetting memory",
+    summary: "A memory architecture for long-running agents that scores what it has stored and decides what is safe to forget between turns.",
+    tags: ["agents", "memory"],
+  },
+  "grounded-retrieval": {
+    title: "Grounded retrieval",
+    summary: "A retrieval pipeline that keeps every sentence of an answer tied to the passage it came from, so a claim can be checked at its source.",
+    tags: ["RAG", "citations"],
+  },
+  "rubric-engine": {
+    title: "Rubric engine",
+    summary: "Turns a rubric written in prose into criteria a machine can check, then grades work against them and explains each score.",
+    tags: ["evaluation", "pedagogy"],
+  },
+};
