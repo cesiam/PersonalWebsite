@@ -45,12 +45,15 @@ window.QUESTIONS = [
    summary  one paragraph; leave "" to show "Write-up coming soon."
    tags     short labels (optional)
    open     the open question the project leaves you with (optional)
-   link     URL for a demo, repo or paper (optional)               */
+   link     URL for a demo, repo or paper (optional)
+   linkLabel  text for that link, e.g. "Try it" (optional)          */
 window.PROJECTS = {
   "discussion-prep": {
     title: "Discussion Prep",
     when: "MIT 11.268 & 11.200",
     summary: "A Socratic coach that helps students prepare for class discussion by building arguments from the assigned readings. It identifies the structure of a student's argument and responds with counterarguments grounded in the texts, and a knowledge graph shows how the readings depend on one another.",
+    link: "https://aieducation.csail.mit.edu/discussion-prep/library",
+    linkLabel: "Try it",
     tags: ["argumentation", "knowledge graphs"],
   },
   "logos": {
@@ -70,6 +73,8 @@ window.PROJECTS = {
     when: "Fall 2025 · NLP final project",
     summary: "Keyword defenses break under stylistic rephrasing. I reproduced the Safety Chain-of-Thought defense (Yang et al. 2025) on a Mistral-7B backbone using 4-bit LoRA and a GPT-4o teacher, cutting attack success on 84 held-out harmful prompts from 98.8% to 0.0% at a 0.997 benign answer rate.",
     open: "Can we jailbreak a system by identifying the vibe of music it responds to, or a signal that jailbreaks it? Maybe we can find the music the AI “vibes” to, and use it to build defenses that hold no matter how a request arrives.",
+    link: "https://drive.google.com/file/d/1_GJJqBQaorN3cgAF2srBqpW-YJ9CKasX/view",
+    linkLabel: "Read the project",
     tags: ["safety", "fine-tuning"],
   },
   "smart-reader": {
@@ -77,12 +82,16 @@ window.PROJECTS = {
     when: "",
     summary: "A reading platform for readers with disabilities, for whom losing their place on the page can cost more effort than the reading itself. It shows text one word at a time in a fixed position, then helps readers keep what they read with key-point extraction, spaced-repetition flashcards, and hybrid semantic and lexical search over their own library.",
     open: "Forgetting right away suggests I never understood. Forgetting much later feels natural. Somewhere between the two is a line, and I want to know where it falls, and whether a tool that schedules when I remember moves it.",
+    link: "https://github.com/cesiam/smart-reader",
+    linkLabel: "Code on GitHub",
     tags: ["accessibility", "retrieval"],
   },
   "infinite-discovery": {
     title: "Infinite Discovery",
     when: "",
     summary: "A course exploration tool for MIT students, built with first-generation and low-income students in mind. AI-seeded fingerprints describe what each course teaches, students rewrite them wiki-style, and prerequisite and similar-content graphs with hybrid search help students find courses across departments.",
+    link: "https://infinite-discovery.up.railway.app/",
+    linkLabel: "Try it",
     tags: ["hybrid search", "knowledge graphs"],
   },
   /* not linked to a question right now */
@@ -97,6 +106,8 @@ window.PROJECTS = {
     title: "Agora",
     when: "Jan – Jun 2026 · co-founder & technical lead",
     summary: "Oral assessment is hard to run at scale. As sole engineer, I built a multi-agent prototype for K-12 and higher education with five phases (Introduction, Recognition, Retrieval, Interpretation, Evaluation), each a distinct agent with scoped objectives and explicit context passing, plus a rubric engine that turns prose rubrics into criteria agents can check. Top award in the AI for Impact (MAS.664) startup competition.",
+    link: "https://github.com/cesiam/Agora",
+    linkLabel: "Code on GitHub",
     tags: ["agents", "assessment"],
   },
 

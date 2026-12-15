@@ -456,7 +456,7 @@ html:not(.static-home) .wcard:not(.is-open) .wcard-head { padding-top: 14px; pad
   color: var(--orchid);
 }
 .wcard-tags { display: block; margin-top: 14px; font-size: 14px; color: var(--muted); }
-.wcard-link { display: inline-block; margin-top: 12px; font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--accent); }
+.wcard-link { display: inline-block; margin-top: 14px; margin-right: 18px; font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--accent); }
 
 .scroll-hint {
   position: absolute;
@@ -644,6 +644,9 @@ html:not(.static-home) .wcard:not(.is-open) .wcard-head { padding-top: 14px; pad
 .pick .list { list-style: none; margin-top: 12px; }
 .pick .list li { padding: 7px 0; font-size: 19px; font-weight: 600; border-bottom: 1px solid var(--line); }
 .pick .list li:last-child { border-bottom: 0; }
+.pick .list a { text-decoration: none; transition: color .2s; }
+.pick .list a::after { content: " ↗"; font-size: 0.75em; color: var(--muted); transition: color .2s; }
+.pick .list a:hover, .pick .list a:hover::after { color: var(--accent); }
 .pick .list-label { margin-top: 16px; font-size: 14px; color: var(--muted); }
 .pick .list-label + .list { margin-top: 4px; }
 

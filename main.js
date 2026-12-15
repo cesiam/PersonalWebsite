@@ -82,7 +82,7 @@
       ${q.projects.map((id, pi) => {
         const p = PROJECTS[id];
         const summary = p.summary
-          ? `<p>${esc(p.summary)}</p>${p.open ? `<p class="wcard-open"><span>Open question</span>${esc(p.open)}</p>` : ""}${p.link ? `<a class="wcard-link" href="${esc(p.link)}" target="_blank" rel="noopener">See it →</a>` : ""}`
+          ? `<p>${esc(p.summary)}</p>${p.open ? `<p class="wcard-open"><span>Open question</span>${esc(p.open)}</p>` : ""}${p.link ? `<a class="wcard-link" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || "See it")} ↗</a>` : ""}`
           : `<p class="soon">Write-up coming soon.</p>`;
         return `
         <article class="wcard" data-step="${firstStepOf(qi) + pi}">
