@@ -358,25 +358,17 @@ main, .footer, .scroller { position: relative; z-index: 1; }
 }
 .wgroup-q { display: none; }  /* only used when stacked on small screens */
 .wgroup-overview {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition: grid-template-rows .6s cubic-bezier(.2,.8,.2,1), opacity .3s ease;
-}
-.wgroup.at-start .wgroup-overview {
-  grid-template-rows: 1fr;
-  opacity: 1;
-  transition: grid-template-rows .6s cubic-bezier(.2,.8,.2,1), opacity .5s ease .15s;
-}
-.wgroup-overview > p {
-  overflow: hidden;
+  margin-bottom: 18px;
   max-width: 62ch;
   font-size: clamp(14px, min(1.05vw, 1.9vh), 17px);
   line-height: 1.6;
   color: var(--muted);
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
 }
-.wgroup.at-start .wgroup-overview > p { padding-bottom: 18px; }
+.work-right { transform-origin: left center; transition: transform .35s ease; }
+/* closed cards show only their title */
+html:not(.static-home) .wcard:not(.is-open) .wcard-when { display: none; }
+html:not(.static-home) .wcard:not(.is-open) .wcard-head { padding-top: 14px; padding-bottom: 14px; }
 
 .wcard {
   border: 1px solid var(--line);
@@ -718,8 +710,6 @@ main, .footer, .scroller { position: relative; z-index: 1; }
 }
 .static-home .wgroup-q span { color: var(--accent); }
 .static-home .wcard { opacity: 1; }
-.static-home .wgroup-overview { grid-template-rows: 1fr; opacity: 1; }
-.static-home .wgroup-overview > p { padding-bottom: 18px; }
 .static-home .wcard-body { grid-template-rows: 1fr; }
 .static-home .wcard-body > div { opacity: 1; padding: 0 20px 20px; }
 .static-home .wcard-head { padding: 16px 20px; }
@@ -734,7 +724,7 @@ main, .footer, .scroller { position: relative; z-index: 1; }
     transition: none !important;
   }
   .rings { animation: none; }
-  .panel-bio, .panel-work, .wgroup, .wgroup-overview, .wcard, .wcard-body, .wcard-body > div, .wq-text, .wcard-title, .art {
+  .panel-bio, .panel-work, .wgroup, .work-right, .wcard, .wcard-body, .wcard-body > div, .wq-text, .wcard-title, .art {
     transition: none !important;
   }
   .stage.in-work .panel-bio { filter: none; }

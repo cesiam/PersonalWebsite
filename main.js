@@ -133,6 +133,18 @@
     if (card) jump(stepY(+card.parentElement.dataset.step), true);
   });
 
+  // if a question's cards are taller than the screen, scale the column down to fit
+  const fit = () => {
+    const g = right.querySelector(".wgroup.is-active");
+    if (isStatic() || !g) { right.style.transform = ""; return; }
+    const cs = getComputedStyle(stage);
+    const avail = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const sc = Math.min(1, avail / g.offsetHeight);
+    right.style.transform = sc < 1 ? `scale(${sc.toFixed(3)})` : "";
+  };
+  const ro = new ResizeObserver(fit);
+  right.querySelectorAll(".wgroup").forEach((g) => ro.observe(g));
+
   let current = -1;
   const setStep = (i) => {
     if (i === current) return;
@@ -143,8 +155,7 @@
     root.classList.toggle("in-work", inWork);
     qList.querySelectorAll(".wq").forEach((el) => el.classList.toggle("is-active", inWork && +el.dataset.qi === s.qi));
     right.querySelectorAll(".wgroup").forEach((el) => el.classList.toggle("is-active", inWork && +el.dataset.qi === s.qi));
-    // a question's overview shows on its first project, then folds away
-    right.querySelectorAll(".wgroup").forEach((el) => el.classList.toggle("at-start", inWork && s.pi === 0 && +el.dataset.qi === s.qi));
+    fit();
     right.querySelectorAll(".wcard").forEach((el) => el.classList.toggle("is-open", +el.dataset.step === i));
     markNav();
   };
@@ -191,7 +202,7 @@
   };
 
   addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", () => { layout(); onScroll(); });
+  addEventListener("resize", () => { layout(); onScroll(); fit(); });
   staticQuery.addEventListener("change", () => { layout(); current = -1; onScroll(); });
   addEventListener("hashchange", route);
   // clicking the link for where you already are still moves you there
