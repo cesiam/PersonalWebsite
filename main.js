@@ -66,17 +66,17 @@
   // left: the questions
   const qList = document.querySelector("[data-work-questions]");
   qList.innerHTML = QUESTIONS.map((q, qi) => `
-    <li class="wq" data-qi="${qi}">
+    <li class="wq${q.wip ? " is-wip" : ""}" data-qi="${qi}">
       <a href="#q/${esc(q.slug)}">
         <span class="wq-num">${pad(qi + 1)}</span>
-        <span class="wq-text">${esc(q.question)}</span>
+        <span class="wq-text">${esc(q.question)}${q.wip ? ` <em class="wip-badge">In progress</em>` : ""}</span>
       </a>
     </li>`).join("");
 
   // right: each question's projects, as cards that open one at a time
   const right = document.querySelector("[data-work-right]");
   right.innerHTML = QUESTIONS.map((q, qi) => `
-    <div class="wgroup" data-qi="${qi}">
+    <div class="wgroup${q.wip ? " is-wip" : ""}" data-qi="${qi}">
       <p class="wgroup-q"><span>${pad(qi + 1)}</span> ${esc(q.question)}</p>
       ${q.overview ? `<div class="wgroup-overview"><p>${esc(q.overview)}</p></div>` : ""}
       ${q.projects.map((id, pi) => {
@@ -84,6 +84,7 @@
         const summary = p.summary
           ? `<p>${esc(p.summary)}</p>${p.open ? `<p class="wcard-open"><span>Open question</span>${esc(p.open)}</p>` : ""}${p.link ? `<a class="wcard-link" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || "See it")} ↗</a>` : ""}`
           : `<p class="soon">Write-up coming soon.</p>`;
+        const stage = q.wip ? `<span class="wcard-stage">Work in progress</span>` : "";
         return `
         <article class="wcard" data-step="${firstStepOf(qi) + pi}">
           <button class="wcard-head" type="button">
@@ -92,7 +93,7 @@
             ${p.when ? `<span class="wcard-when">${esc(p.when)}</span>` : ""}
           </button>
           <div class="wcard-body"><div>
-            ${summary}
+            ${stage}${summary}
             ${(p.tags || []).length ? `<span class="wcard-tags">${p.tags.map(esc).join(" · ")}</span>` : ""}
           </div></div>
         </article>`;

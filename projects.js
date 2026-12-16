@@ -8,6 +8,7 @@
    overview: a short paragraph on how the projects connect to the
    question, shown above the project cards.
    To hide a question without deleting it: set  hidden: true.
+   To mark a question as work in progress: set  wip: true.
    To add a project: add an entry to PROJECTS, then put its id in a
    question's  projects  list. A project can sit under several questions.
    ===================================================================== */
@@ -20,12 +21,6 @@ window.QUESTIONS = [
     projects: ["discussion-prep", "logos", "smart-reader"],
   },
   {
-    slug: "what-kids-draw",
-    question: "Do kids know what other kids draw? Does a model?",
-    projects: ["drawings"],
-    hidden: true, // not shown on the site yet
-  },
-  {
     slug: "says-vs-does",
     question: "What does a system say vs. what does it do?",
     overview: "We often say one thing and do another, and models do too, abandoning stated values when a harmful request is rewritten as a poem. Here, a model trained to look past the poem to the intent beneath it stopped attacks that had worked almost every time. Next, I want to find the music an agent “vibes” to, the kind that makes it lose track of its safety rails, as if it “feels safe” enough to let its guard down.",
@@ -36,6 +31,13 @@ window.QUESTIONS = [
     question: "How does a technology reshape the way we think?",
     overview: "Writing once changed how people think, and every new tool may do the same, often before we notice. Infinite Discovery tries to shift how students think about their education, from moving through requirements on autopilot to following what genuinely interests them. Agora turned assessment back toward the spoken word, asking students to reason out loud the way oral cultures always have. Can a tool make us more curious and more thoughtful, rather than only more efficient?",
     projects: ["infinite-discovery", "agora"],
+  },
+  {
+    slug: "how-people-see-and-move",
+    question: "What can AI reveal about how people see and move?",
+    overview: "Some things about people are hard to study directly, like how a child’s sense of a rabbit takes shape or what keeps a driver from roaming far from home. A model we can inspect might help. These projects use AI as a mirror, comparing how a model reads children’s drawings with how children read each other’s, and simulating rideshare drivers to see what limits how far they go.",
+    projects: ["drawings", "rideshare-drivers"],
+    wip: true, // shown with the "work in progress" look
   },
 ];
 
@@ -65,9 +67,15 @@ window.PROJECTS = {
     tags: ["agents", "memory"],
   },
   "drawings": {
-    title: "Drawings project",
+    title: "Children’s drawings",
     when: "",
-    summary: "Placeholder page for the drawings project.",
+    summary: "Children get better at recognizing each other’s drawings as they grow up (Long, Fan, Huey, Chai & Frank, 2024). Where does an AI fall on that path, and can it tell when a child’s drawing is beyond it? Comparing its guesses with children’s across ages might show which parts of seeing develop, and which a model never learns.",
+    tags: [],
+  },
+  "rideshare-drivers": {
+    title: "Rideshare drivers",
+    when: "",
+    summary: "In a random walk, a walker typically ends up only about the square root of n steps from where they began (Pearson, 1905). A rideshare driver’s day looks random, but people are not random walkers. Fatigue, stress, and the mental load of unfamiliar streets may hold drivers back from going farther. I want to build AI simulations of drivers to test which of these limits matters most, inspired by a CSAIL study showing how algorithms could reshape rideshare traffic in New York City (Alonso-Mora, Samaranayake, Wallar, Frazzoli & Rus, 2017).",
     tags: [],
   },
   "jailbreak-defense": {

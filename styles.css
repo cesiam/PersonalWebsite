@@ -458,6 +458,64 @@ html:not(.static-home) .wcard:not(.is-open) .wcard-head { padding-top: 14px; pad
 .wcard-tags { display: block; margin-top: 14px; font-size: 14px; color: var(--muted); }
 .wcard-link { display: inline-block; margin-top: 14px; margin-right: 18px; font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--accent); }
 
+/* ---------- work in progress: a sketch, not a finished card ---------- */
+.wip-badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.5em;
+  padding: 2px 9px;
+  border: 1px dashed var(--orchid);
+  border-radius: 999px;
+  font-family: var(--body-font, inherit);
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orchid);
+  text-shadow: none;
+}
+.wq.is-wip.is-active .wq-num { color: var(--orchid); }
+.wq.is-wip.is-active .wip-badge { font-size: 12px; }
+.wgroup.is-wip .wgroup-overview {
+  padding: 14px 18px;
+  border: 1px dashed rgba(233, 154, 208, 0.45);
+  border-radius: 14px;
+  background: rgba(30, 22, 17, 0.55);
+}
+.wgroup.is-wip .wcard {
+  border: 1.5px dashed rgba(233, 154, 208, 0.5);
+  background-color: rgba(24, 20, 26, 0.78);
+  background-image:
+    linear-gradient(rgba(233, 154, 208, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233, 154, 208, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.wgroup.is-wip .wcard.is-open { border-color: var(--orchid); background-color: rgba(26, 21, 30, 0.9); }
+.wgroup.is-wip .wcard-count { color: var(--orchid); }
+.wgroup.is-wip .wcard-head:focus-visible { outline-color: var(--orchid); }
+.wcard-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orchid);
+}
+.wcard-stage::before {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--orchid);
+  animation: wip-pulse 1.8s ease-in-out infinite;
+}
+@keyframes wip-pulse { 50% { opacity: 0.25; } }
+.static-home .wgroup.is-wip .wgroup-q span { color: var(--orchid); }
+@media (prefers-reduced-motion: reduce) { .wcard-stage::before { animation: none; } }
+
 .scroll-hint {
   position: absolute;
   left: var(--gutter);
