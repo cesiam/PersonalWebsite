@@ -53,7 +53,7 @@ window.PROJECTS = {
   "discussion-prep": {
     title: "Discussion Prep",
     when: "MIT 11.268 & 11.200",
-    summary: "A Socratic coach that helps students prepare for class discussion by building arguments from the assigned readings. It identifies the structure of a student's argument and responds with counterarguments grounded in the texts, and a knowledge graph shows how the readings depend on one another.",
+    summary: "Students who are aware of their own thinking do better in class (Veenman, Van Hout-Wolters & Afflerbach, 2006), so I built a Socratic coach that helps students build that awareness before class discussion. Instead of telling students where their reasoning is flawed, it identifies the structure of their argument and responds with counterarguments grounded in the assigned readings, so they can recognize the weak points themselves. A knowledge graph shows how the readings depend on one another.",
     link: "https://aieducation.csail.mit.edu/discussion-prep/library",
     linkLabel: "Try it",
     tags: ["argumentation", "knowledge graphs"],
@@ -61,7 +61,7 @@ window.PROJECTS = {
   "logos": {
     title: "Logos",
     when: "Spring 2025 · agentic memory infrastructure",
-    summary: "Agents forget indiscriminately. I built a five-layer memory architecture (graphical models, first-order logic, constraint satisfaction, temporal belief modeling, and MDP-based forgetting) and registered it as a REST API on the Join39 (a39) Agent Store.",
+    summary: "Memory is the substrate of identity: in Flowers for Algernon, Charlie Gordon’s tragedy is not only losing intelligence but losing himself (Keyes, 1966). Logos brings that idea to AI agents, which tend to forget indiscriminately. Following the forgetting curve (Ebbinghaus, 1885), its five-layer architecture decides what an agent keeps and what it lets decay, with a human-readable layer that keeps what the agent stores open to inspection.",
     link: "https://docs.google.com/document/d/1yHRrhXcmu9naFUYWhke0kFiRmIHzW_BT/edit?usp=sharing",
     linkLabel: "Read the project",
     tags: ["agents", "memory"],
@@ -80,8 +80,8 @@ window.PROJECTS = {
   },
   "jailbreak-defense": {
     title: "In-context jailbreak defense",
-    when: "Fall 2025 · NLP final project",
-    summary: "Keyword defenses break under stylistic rephrasing. I reproduced the Safety Chain-of-Thought defense (Yang et al. 2025) on a Mistral-7B backbone using 4-bit LoRA and a GPT-4o teacher, cutting attack success on 84 held-out harmful prompts from 98.8% to 0.0% at a 0.997 benign answer rate.",
+    when: "Fall 2025 · NLP final project (group)",
+    summary: "Rewriting a harmful request as poetry gets past safety training in most frontier models (Bisconti et al., 2025), so defenses that react to wording break under style. This was a group project, and I led the research, finding that poetry work and Safety Chain-of-Thought (Yang et al., 2025), which has a model reason about the intent behind a request. Our reproduction cut attack success on 84 held-out prompts from 98.8% to 0.0%. Because a model’s stated reasoning can misrepresent what drives it (Turpin et al., 2023), the open question is whether that reasoning shows what the model actually does.",
     open: "Can we jailbreak a system by identifying the vibe of music it responds to, or a signal that jailbreaks it? Maybe we can find the music the AI “vibes” to, and use it to build defenses that hold no matter how a request arrives.",
     link: "https://drive.google.com/file/d/1_GJJqBQaorN3cgAF2srBqpW-YJ9CKasX/view",
     linkLabel: "Read the project",
@@ -90,7 +90,7 @@ window.PROJECTS = {
   "smart-reader": {
     title: "Smart Reader",
     when: "",
-    summary: "A reading platform for readers with disabilities, for whom losing their place on the page can cost more effort than the reading itself. It shows text one word at a time in a fixed position, then helps readers keep what they read with key-point extraction, spaced-repetition flashcards, and hybrid semantic and lexical search over their own library.",
+    summary: "Losing your place on the page costs readers with disabilities more effort than the reading itself. Smart Reader shows text one word at a time in a fixed position, a method that removes the need to track across lines (Rubin & Turano, 1992), then helps readers keep what they read through spaced repetition, which outperforms cramming across decades of studies (Cepeda et al., 2006).",
     open: "Forgetting right away suggests I never understood. Forgetting much later feels natural. Somewhere between the two is a line, and I want to know where it falls, and whether a tool that schedules when I remember moves it.",
     link: "https://github.com/cesiam/smart-reader",
     linkLabel: "Code on GitHub",
@@ -99,7 +99,7 @@ window.PROJECTS = {
   "infinite-discovery": {
     title: "Infinite Discovery",
     when: "",
-    summary: "A course exploration tool for MIT students, built with first-generation and low-income students in mind. AI-seeded fingerprints describe what each course teaches, students rewrite them wiki-style, and prerequisite and similar-content graphs with hybrid search help students find courses across departments.",
+    summary: "Much of what students know about courses travels through friends, so first-generation and low-income students, who often lack those networks, miss it (Jack, 2019). Infinite Discovery brings that knowledge into the open, with AI-seeded course fingerprints that students rewrite, student reflections, prerequisite and similar-content graphs, and hybrid search, so students can follow their curiosity rather than moving through requirements on autopilot.",
     link: "https://infinite-discovery.up.railway.app/",
     linkLabel: "Try it",
     tags: ["hybrid search", "knowledge graphs"],
@@ -115,7 +115,7 @@ window.PROJECTS = {
   "agora": {
     title: "Agora",
     when: "Jan – Jun 2026 · co-founder & technical lead",
-    summary: "Oral assessment is hard to run at scale. As sole engineer, I built a multi-agent prototype for K-12 and higher education with five phases (Introduction, Recognition, Retrieval, Interpretation, Evaluation), each a distinct agent with scoped objectives and explicit context passing, plus a rubric engine that turns prose rubrics into criteria agents can check. Top award in the AI for Impact (MAS.664) startup competition.",
+    summary: "Oral assessment shows how a student reasons in a way written work cannot (Joughin, 1998), and as AI makes written work easier to fake, how someone explains an idea becomes a stronger signal of understanding. As co-founder and sole engineer, I built a multi-agent platform that runs oral assessments at scale and turns instructors’ prose rubrics into criteria agents can apply.",
     link: "https://github.com/cesiam/Agora",
     linkLabel: "Code on GitHub",
     tags: ["agents", "assessment"],
