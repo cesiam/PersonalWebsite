@@ -44,12 +44,12 @@
      #top / (none)   home: the bio
      #projects       home: the first project step
      #q/<slug>       home: the first step of that question
-     #readings #media #puzzles   that section alone          */
+     #readings #media   that section alone          */
   const body = document.body;
   const root = document.documentElement;
   const scroller = document.querySelector(".scroller");
   const stage = document.querySelector(".stage");
-  const SECTIONS = ["readings", "media", "puzzles"];
+  const SECTIONS = ["readings", "media"];
   const PROJECTS = window.PROJECTS || {};
   const QUESTIONS = (window.QUESTIONS || [])
     .filter((q) => !q.hidden)

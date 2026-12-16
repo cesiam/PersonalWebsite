@@ -185,12 +185,11 @@ a { color: inherit; }
 /* ---------- Views ----------
    body[data-view] is set by main.js:
    home      the opening screen: the bio, then one step per project
-   readings / media / puzzles   that section alone          */
+   readings / media   that section alone          */
 body:not([data-view="home"]) .scroller { display: none; }
 body .section { display: none; }
 body[data-view="readings"] #readings,
-body[data-view="media"] #media,
-body[data-view="puzzles"] #puzzles { display: block; }
+body[data-view="media"] #media { display: block; }
 body[data-view="home"] .footer { display: none; }
 body:not([data-view="home"]) .art { display: none; }
 
@@ -618,6 +617,9 @@ html:not(.static-home) .wcard:not(.is-open) .wcard-head { padding-top: 14px; pad
 }
 .shelf li:last-child { border-bottom: 1px solid var(--line); }
 .shelf .title-sm { font-size: 26px; font-weight: 600; }
+.shelf .title-sm a { text-decoration: none; transition: color .2s; }
+.shelf .title-sm a::after { content: " ↗"; font-size: 0.6em; color: var(--muted); transition: color .2s; }
+.shelf .title-sm a:hover, .shelf .title-sm a:hover::after { color: var(--accent); }
 .shelf .by { font-size: 16px; color: var(--muted); text-align: right; }
 
 /* media */
@@ -652,22 +654,6 @@ html:not(.static-home) .wcard:not(.is-open) .wcard-head { padding-top: 14px; pad
 }
 .pick figcaption { font-size: 16px; line-height: 1.55; color: var(--muted); }
 
-/* puzzles */
-.puzzles { max-width: 860px; padding-left: 1.4em; }
-.puzzles li { padding: 18px 0 26px; font-size: 22px; }
-.puzzles li::marker { font-family: var(--display-font); color: var(--accent); }
-.statement { font-size: 22px; line-height: 1.45; }
-.puzzles details { margin-top: 12px; font-size: 16px; line-height: 1.55; }
-.puzzles summary {
-  display: inline-block;
-  font-weight: 700;
-  border-bottom: 2px solid var(--accent);
-  padding-bottom: 2px;
-  list-style: none;
-}
-.puzzles summary::-webkit-details-marker { display: none; }
-.puzzles details[open] summary { border-bottom-color: transparent; }
-.puzzles details p { margin-top: 10px; max-width: 60ch; color: var(--muted); }
 
 /* readings with notes */
 .readings { list-style: none; max-width: 1040px; }
@@ -708,9 +694,6 @@ html:not(.static-home) .wcard:not(.is-open) .wcard-head { padding-top: 14px; pad
 .pick .list-label { margin-top: 16px; font-size: 14px; color: var(--muted); }
 .pick .list-label + .list { margin-top: 4px; }
 
-/* puzzles */
-.puzzles-intro { margin-bottom: 8px; font-size: 17px; color: var(--muted); }
-.puzzles .source { margin-top: 12px; font-size: 15px; color: var(--muted); }
 
 /* ---------- Footer ---------- */
 .footer {

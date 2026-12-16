@@ -81,7 +81,7 @@ window.PROJECTS = {
   "jailbreak-defense": {
     title: "In-context jailbreak defense",
     when: "Fall 2025 · NLP final project (group)",
-    summary: "Rewriting a harmful request as poetry gets past safety training in most frontier models (Bisconti et al., 2025), so defenses that react to wording break under style. This was a group project, and I led the research, finding that poetry work and Safety Chain-of-Thought (Yang et al., 2025), which has a model reason about the intent behind a request. Our reproduction cut attack success on 84 held-out prompts from 98.8% to 0.0%. Because a model’s stated reasoning can misrepresent what drives it (Turpin et al., 2023), the open question is whether that reasoning shows what the model actually does.",
+    summary: "Rewriting a harmful request as poetry gets past safety training in most frontier models (Bisconti et al., 2025), so defenses that react to wording break under style. This was a group project and I co-led the research in finding that poetry work and Safety Chain-of-Thought (Yang et al., 2025), which has a model reason about the intent behind a request. Our reproduction cut attack success on 84 held-out prompts from 98.8% to 0.0%. Because a model’s stated reasoning can misrepresent what drives it (Turpin et al., 2023), the open question is whether that reasoning shows what the model actually does.",
     open: "Can we jailbreak a system by identifying the vibe of music it responds to, or a signal that jailbreaks it? Maybe we can find the music the AI “vibes” to, and use it to build defenses that hold no matter how a request arrives.",
     link: "https://drive.google.com/file/d/1_GJJqBQaorN3cgAF2srBqpW-YJ9CKasX/view",
     linkLabel: "Read the project",
