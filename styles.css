@@ -190,7 +190,6 @@ body:not([data-view="home"]) .scroller { display: none; }
 body .section { display: none; }
 body[data-view="readings"] #readings,
 body[data-view="media"] #media { display: block; }
-body[data-view="home"] .footer { display: none; }
 body:not([data-view="home"]) .art { display: none; }
 
 /* ---------- Art (fixed) ---------- */
@@ -696,14 +695,30 @@ html:not(.static-home) .wcard:not(.is-open) .wcard-head { padding-top: 14px; pad
 
 
 /* ---------- Footer ---------- */
-.footer {
+.footer { padding: 16vh var(--gutter) 48px; }
+.foot-row {
   display: flex;
   justify-content: space-between;
-  padding: 16vh var(--gutter) 44px;
-  font-weight: 600;
-  font-size: 17px;
+  align-items: flex-start;
+  gap: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
 }
-.footer a { text-decoration: none; border-bottom: 2px solid var(--accent); }
+.foot-col {
+  margin: 0;
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.foot-col span { color: var(--muted); }
+.foot-links { display: flex; gap: 28px; }
+.foot-end { text-align: right; }
+.footer a { text-decoration: none; color: var(--fg); transition: color .2s; }
+.foot-links a::after { content: " ↗"; color: var(--muted); transition: color .2s; }
+.footer a:hover, .foot-links a:hover::after { color: var(--accent); }
 
 /* ---------- Medium screens: art sits behind the text ---------- */
 @media (max-width: 1100px) {
@@ -728,6 +743,8 @@ html:not(.static-home) .wcard:not(.is-open) .wcard-head { padding-top: 14px; pad
   .shelf .by { text-align: left; }
   .media { grid-template-columns: 1fr; }
   .footer { padding: 12vh 20px 40px; }
+  .foot-row { flex-wrap: wrap; }
+  .foot-links { order: 3; width: 100%; }
 }
 
 /* ---------- Static home (phones, short windows) ----------
